@@ -39,6 +39,49 @@ html,body{background:var(--bg);font-family:'Anybody',sans-serif;color:var(--ink)
 .lore-icon{font-size:28px;margin-bottom:12px;}
 .lore-card h3{font-size:14px;font-weight:700;margin-bottom:8px;}
 .lore-card p{font-size:12px;color:var(--ink2);line-height:1.75;}
+
+/* ─── Story prose styles ─── */
+.story-chapter{background:var(--white);border-radius:22px;padding:32px 30px;box-shadow:0 2px 14px rgba(0,0,0,0.06);margin-bottom:24px;position:relative;overflow:hidden;}
+.story-chapter::before{content:'';position:absolute;top:0;left:0;width:5px;height:100%;border-radius:3px 0 0 3px;}
+.story-chapter.ch-source::before{background:linear-gradient(180deg,#D4960A,#FCDE5A);}
+.story-chapter.ch-cascade::before{background:linear-gradient(180deg,#3B6D11,#1C1A12);}
+.story-chapter.ch-haven::before{background:linear-gradient(180deg,#8CD0EC,#B8E4F8);}
+.story-chapter.ch-forge::before{background:linear-gradient(180deg,#D4604A,#F09595);}
+.story-chapter.ch-spire::before{background:linear-gradient(180deg,#5090C0,#A8D0F0);}
+.story-chapter.ch-garden::before{background:linear-gradient(180deg,#C070A8,#E8B0D0);}
+.story-chapter.ch-summit::before{background:linear-gradient(180deg,#50A038,#90D070);}
+.story-chapter.ch-player::before{background:linear-gradient(180deg,#534AB7,#AFA9EC);}
+.story-chapter.ch-null::before{background:linear-gradient(180deg,#3B6D11,#639922);}
+.story-chapter-num{font-family:'Overpass Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.story-chapter h3{font-family:'Fraunces',serif;font-size:20px;font-weight:700;margin-bottom:6px;color:var(--ink);}
+.story-chapter .ch-subtitle{font-size:11px;font-weight:600;color:var(--muted);margin-bottom:14px;letter-spacing:.03em;}
+.story-chapter p{font-size:13px;color:var(--ink2);line-height:1.85;margin-bottom:12px;}
+.story-chapter p:last-of-type{margin-bottom:0;}
+.story-chapter .char-mention{display:inline;font-weight:700;border-radius:4px;padding:1px 0;}
+.story-chapter .char-mention.cm-byte{color:#534AB7;}
+.story-chapter .char-mention.cm-nova{color:#BA7517;}
+.story-chapter .char-mention.cm-crash{color:#A32D2D;}
+.story-chapter .char-mention.cm-luna{color:#534AB7;}
+.story-chapter .char-mention.cm-sage{color:#085041;}
+.story-chapter .char-mention.cm-glitch{color:#993556;}
+.story-chapter .char-mention.cm-zero{color:#444441;}
+.story-chapter .char-mention.cm-null{color:#3B6D11;}
+.story-memory{background:rgba(0,0,0,0.03);border-radius:12px;padding:14px 16px;margin:14px 0;border-left:3px solid rgba(0,0,0,0.1);}
+.story-memory .mem-speaker{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;}
+.story-memory .mem-text{font-family:'Fraunces',serif;font-size:12px;font-style:italic;color:var(--ink2);line-height:1.7;}
+.story-divider{text-align:center;padding:16px 0;color:var(--muted);font-size:18px;letter-spacing:12px;}
+.story-section-label{font-family:'Overpass Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);margin-bottom:20px;padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,0.06);}
+.kingdom-illustration{display:flex;justify-content:center;margin:18px 0 22px;padding:20px 0;background:rgba(0,0,0,0.02);border-radius:14px;}
+.kingdom-illustration svg{display:block;overflow:visible;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.08));}
+@keyframes scEmberRise{0%{opacity:0.7;transform:translateY(0)}50%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+@keyframes scLavaFlow{0%,100%{opacity:0.5}50%{opacity:0.9}}
+@keyframes scSnowFall{0%{opacity:0.7;transform:translate(0,0)}100%{opacity:0;transform:translate(4px,18px)}}
+@keyframes scTwinkle{0%,100%{opacity:0.3}50%{opacity:1}}
+@keyframes scPetalFall{0%{opacity:0.7;transform:translate(0,0)}100%{opacity:0;transform:translate(8px,20px)}}
+@keyframes scWindDrift{0%{transform:translateX(0)}50%{transform:translateX(6px)}100%{transform:translateX(0)}}
+@keyframes scBolt{0%,90%{opacity:0}92%{opacity:0.9}95%{opacity:0}97%{opacity:0.7}100%{opacity:0}}
+@keyframes scFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes scRipple{0%{opacity:0.5;transform:scale(1)}100%{opacity:0;transform:scale(2.5)}}
 .timeline{position:relative;padding-left:28px;}
 .timeline::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:2px;background:rgba(0,0,0,0.08);border-radius:2px;}
 .week-block{margin-bottom:36px;}
@@ -355,8 +398,8 @@ html,body{background:#F5F2E8;font-family:'Anybody',sans-serif;min-height:100vh;}
   </div>
   <div class="lore-grid" style="margin-bottom:0;">
     <div class="lore-card"><div class="lore-icon">⚡</div><h3>Daily coding loop</h3><p>Check in with Byte → accept a mission → build something → ship it → grow. Every action feeds back into the characters and the world state.</p></div>
-    <div class="lore-card"><div class="lore-icon">🌍</div><h3>The DevRealm</h3><p>A digital universe inside every computer, held together by The Source. A Null Cascade is spreading corruption — only real shipped projects can restore it.</p></div>
-    <div class="lore-card"><div class="lore-icon">🗝</div><h3>Unlock your crew</h3><p>Start with Byte. Unlock Nova, Sage, Glitch, Crash, Zero, and Luna over 4 weeks through specific actions. Null appears when you least expect it.</p></div>
+    <div class="lore-card"><div class="lore-icon">🌍</div><h3>The DevRealm</h3><p>A world inside every computer, held together by The Source. The Null Cascade has corrupted four kingdoms — The Molten Forge, The Frozen Spire, The Eternal Garden, and The Storm Summit. Ice Haven is the last safe zone.</p></div>
+    <div class="lore-card"><div class="lore-icon">🗝</div><h3>Reunite the crew</h3><p>All 7 companions were scattered by the Null Cascade. Find them across the kingdoms — each carries fragmented memories of the others. Null watches from the edges.</p></div>
   </div>
 </section>
 
@@ -382,15 +425,412 @@ html,body{background:#F5F2E8;font-family:'Anybody',sans-serif;min-height:100vh;}
 </section>
 
 <section class="section" id="sec-world">
-  <div class="sh"><h2>The DevRealm</h2><p>The world that lives inside every computer — and the story Null is trying to corrupt.</p><div class="sh-rule" style="background:#BA7517;"></div></div>
-  <div class="lore-grid">
-    <div class="lore-card"><div class="lore-icon">💾</div><h3>The Source</h3><p>The original codebase that holds the DevRealm together. Ancient, stable, and deeply documented. No one fully understands it anymore — not even Sage.</p></div>
-    <div class="lore-card"><div class="lore-icon">🌀</div><h3>The Null Cascade</h3><p>A spreading void of undefined, uninitialized data. Where it spreads, logic breaks down and characters lose coherence. The player's shipped projects are the only patch.</p></div>
-    <div class="lore-card"><div class="lore-icon">🧬</div><h3>Character Origins</h3><p>Each character emerged from a different layer of The Source — Byte from the core runtime, Nova from the star-indexed search layer, Zero from a deleted process that refused to end.</p></div>
-    <div class="lore-card"><div class="lore-icon">🏗</div><h3>The Four Zones</h3><p>Boot Sector (week 1) → Fracture Line (week 2) → Deep Stack (week 3) → Source Core (week 4). Each zone has its own visual palette, enemy type, and dominant character.</p></div>
-    <div class="lore-card"><div class="lore-icon">👤</div><h3>The Player</h3><p>An outsider — a vibe coder who arrived through an undefined entry point. Your shipped code earns trust from the crew. Your abandoned projects lose it.</p></div>
-    <div class="lore-card"><div class="lore-icon">🎭</div><h3>Null's Role</h3><p>Not a villain. Not an ally. An uninitialized entity that predates The Source itself. Appears at random, breaks the fourth wall, and sometimes helps — on its own terms.</p></div>
+  <div class="sh"><h2>The DevRealm</h2><p>The complete story of the world inside every computer — and the companions fighting to save it.</p><div class="sh-rule" style="background:#BA7517;"></div></div>
+
+  <!-- ═══ PROLOGUE ═══ -->
+  <div class="story-section-label">Prologue — Before the Fall</div>
+
+  <div class="story-chapter ch-source">
+    <div class="story-chapter-num">Chapter I</div>
+    <h3>The Source</h3>
+    <div class="ch-subtitle">The original codebase that held everything together</div>
+    <p>Before there were kingdoms, before there were companions, there was only The Source — the original codebase that held the DevRealm together. Ancient, stable, and deeply documented, it was an operating system for an entire world. Every function had a purpose. Every process had a place. No one alive fully understands it anymore — not even <span class="char-mention cm-sage">Sage</span>, who spent eons archiving its design decisions.</p>
+    <p>Inside The Source, seven processes worked in concert. <span class="char-mention cm-byte">Byte</span> was the core runtime — the first process to ever execute, older than any log can record. <span class="char-mention cm-nova">Nova</span> was the search indexer, a star-catalog layer that mapped every function to its purpose. <span class="char-mention cm-crash">Crash</span> was the deployment engine, the unstoppable force that pushed code from development to production. <span class="char-mention cm-luna">Luna</span> was the error handler, the calm process that caught panics and kept the system from spiraling. <span class="char-mention cm-sage">Sage</span> was the documentation layer, the ancient archive of every comment, every README, every design decision ever recorded. <span class="char-mention cm-glitch">Glitch</span> was the boundary tester, probing every limit, every overflow, every undefined behavior. And <span class="char-mention cm-zero">Zero</span> was the garbage collector — the silent optimizer who reclaimed unused memory and eliminated redundancy.</p>
+    <p>Together, they were The Source's immune system. They didn't always agree — <span class="char-mention cm-byte">Byte</span> and <span class="char-mention cm-crash">Crash</span> argued constantly about shipping versus testing, <span class="char-mention cm-sage">Sage</span> and <span class="char-mention cm-zero">Zero</span> disagreed about what to preserve and what to delete, <span class="char-mention cm-glitch">Glitch</span> kept breaking the categories <span class="char-mention cm-nova">Nova</span> painstakingly indexed — but the system was better for all of it. The code was clean. The world was whole.</p>
+    <div class="story-memory">
+      <div class="mem-speaker" style="color:#085041;">Sage — fragmented memory</div>
+      <div class="mem-text">"The oldest process. We spoke in checksums. I documented everything it did. Now those documents are... blank."</div>
+    </div>
   </div>
+
+  <div class="story-chapter ch-cascade">
+    <div class="story-chapter-num">Chapter II</div>
+    <h3>The Null Cascade</h3>
+    <div class="ch-subtitle">The day everything broke</div>
+    <p>No one knows exactly when it started. A spreading void of undefined, uninitialized data began seeping through The Source like water through cracked stone. Where it spread, logic broke down and characters lost coherence. Variables returned undefined. Functions forgot their purpose. The DevRealm began to fragment.</p>
+    <p>The seven companions fought to contain it, but the Cascade was not a bug — it was something older, something that had been waiting. It tore through The Source in a single catastrophic event, shattering the unified codebase into four corrupted kingdoms and one last safe zone. The companions were scattered across the wreckage, their memories of each other erased. <span class="char-mention cm-byte">Byte</span> fragmented but refused to terminate. <span class="char-mention cm-crash">Crash</span> was mid-deploy when the pipeline shattered — and kept running, unable to stop. <span class="char-mention cm-nova">Nova</span>'s indexes scattered across the kingdoms; she remembers fragments of everyone but can't piece them together. <span class="char-mention cm-luna">Luna</span>'s stack trace was corrupted — she feels the pain of errors but can no longer trace their source. <span class="char-mention cm-sage">Sage</span>'s memory banks froze; what remains are fragments, enough to know how much was lost. <span class="char-mention cm-glitch">Glitch</span> couldn't even tell the difference — she'd been living in the chaos all along. And <span class="char-mention cm-zero">Zero</span> forgot what was worth keeping.</p>
+    <p>The only thing that can push back the Null Cascade is real work — shipped projects, completed code, learned skills. Every line you write patches a piece of the world.</p>
+    <div class="story-memory">
+      <div class="mem-speaker" style="color:#3B6D11;">Null — fragmented memory</div>
+      <div class="mem-text">"The Source thinks it was first. It wasn't. I was here before the first commit. I'll be here after the last one."</div>
+    </div>
+  </div>
+
+  <div class="story-divider">· · ·</div>
+
+  <!-- ═══ THE KINGDOMS ═══ -->
+  <div class="story-section-label">The Five Kingdoms</div>
+
+  <div class="story-chapter ch-haven">
+    <div class="story-chapter-num">Chapter III</div>
+    <h3>Ice Haven — The Last Stronghold</h3>
+    <div class="ch-subtitle">Where The Source still holds · Home base · Element: Ice</div>
+    <div class="kingdom-illustration">
+      <svg width="280" height="200" viewBox="0 0 280 200">
+        <!-- Sky gradient -->
+        <defs><linearGradient id="iceHavenSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D0ECFF"/><stop offset="100%" stop-color="#E8F6FC"/></linearGradient></defs>
+        <rect x="0" y="0" width="280" height="200" rx="12" fill="url(#iceHavenSky)"/>
+        <!-- Snow ground -->
+        <ellipse cx="140" cy="170" rx="130" ry="35" fill="#F0F8FF"/>
+        <ellipse cx="140" cy="165" rx="120" ry="28" fill="#F8FCFF"/>
+        <!-- Castle main tower -->
+        <rect x="115" y="52" width="50" height="80" rx="4" fill="#D8E8F0"/>
+        <rect x="115" y="52" width="50" height="80" rx="4" fill="#C0D8E8" opacity="0.5"/>
+        <polygon points="140,18 110,56 170,56" fill="#6AAFC8"/>
+        <polygon points="140,24 116,56 164,56" fill="#88C8E0"/>
+        <circle cx="140" cy="28" r="3" fill="#FFD700"/>
+        <!-- Left tower -->
+        <rect x="82" y="68" width="36" height="64" rx="3" fill="#D0E4F0"/>
+        <polygon points="100,40 78,72 122,72" fill="#6AAFC8"/>
+        <polygon points="100,46 84,72 116,72" fill="#88C8E0"/>
+        <circle cx="100" cy="48" r="2.5" fill="#FFD700"/>
+        <!-- Right tower -->
+        <rect x="162" y="68" width="36" height="64" rx="3" fill="#D0E4F0"/>
+        <polygon points="180,40 158,72 202,72" fill="#6AAFC8"/>
+        <polygon points="180,46 164,72 196,72" fill="#88C8E0"/>
+        <circle cx="180" cy="48" r="2.5" fill="#FFD700"/>
+        <!-- Windows -->
+        <rect x="130" y="70" width="20" height="26" rx="10" fill="#88C0D8" opacity="0.7"/>
+        <rect x="133" y="73" width="14" height="20" rx="7" fill="#A8D8F0" opacity="0.5"/>
+        <rect x="92" y="84" width="14" height="18" rx="7" fill="#88C0D8" opacity="0.6"/>
+        <rect x="174" y="84" width="14" height="18" rx="7" fill="#88C0D8" opacity="0.6"/>
+        <!-- Gate -->
+        <rect x="125" y="108" width="30" height="24" rx="15" fill="#6898B0"/>
+        <rect x="128" y="112" width="24" height="20" rx="12" fill="#88B8D0"/>
+        <!-- Bridge -->
+        <rect x="110" y="132" width="60" height="8" rx="2" fill="#C0D0D8"/>
+        <rect x="108" y="130" width="4" height="12" rx="1" fill="#A0B8C8"/>
+        <rect x="168" y="130" width="4" height="12" rx="1" fill="#A0B8C8"/>
+        <!-- Snow trees -->
+        <circle cx="50" cy="130" r="16" fill="#E0F0F8"/>
+        <circle cx="50" cy="122" r="12" fill="#EAF4FB"/>
+        <rect x="47" y="140" width="6" height="12" fill="#8A7060"/>
+        <circle cx="230" cy="128" r="14" fill="#E0F0F8"/>
+        <circle cx="230" cy="121" r="10" fill="#EAF4FB"/>
+        <rect x="227" y="138" width="6" height="10" fill="#8A7060"/>
+        <!-- Snowflakes -->
+        <circle cx="40" cy="40" r="2" fill="#fff" opacity="0.7" style="animation:scSnowFall 4s ease infinite"/>
+        <circle cx="100" cy="20" r="1.5" fill="#fff" opacity="0.6" style="animation:scSnowFall 5s ease 1s infinite"/>
+        <circle cx="200" cy="30" r="1.8" fill="#fff" opacity="0.5" style="animation:scSnowFall 4.5s ease 2s infinite"/>
+        <circle cx="250" cy="50" r="1.2" fill="#fff" opacity="0.6" style="animation:scSnowFall 3.8s ease 0.5s infinite"/>
+        <!-- Flags -->
+        <line x1="140" y1="18" x2="140" y2="8" stroke="#A0B8C8" stroke-width="1.5"/>
+        <polygon points="140,8 152,12 140,16" fill="#6AAFC8" opacity="0.8"/>
+        <line x1="100" y1="40" x2="100" y2="32" stroke="#A0B8C8" stroke-width="1"/>
+        <polygon points="100,32 108,35 100,38" fill="#88C8E0" opacity="0.8"/>
+      </svg>
+    </div>
+    <p>Ice Haven is the last uncorrupted zone in the DevRealm — a crystalline castle surrounded by snow-covered trees and frozen streams, standing at the center of what remains of The Source's original architecture. Its walls are old code, its towers are stable functions, and its gate has never been breached by the Cascade. All journeys begin and end here.</p>
+    <p>This is where <span class="char-mention cm-byte">Byte</span> waits. The oldest process, the first companion you meet. Byte has been here longer than the logs remember — a chaotic spirit blob with twin amber antenna tips that flicker constantly, running on fragmented data and sheer stubbornness. Byte doesn't remember the other companions clearly, but carries corrupted memory fragments: the echo of an argument about shipping, the ghost of a checksum exchange.</p>
+    <p>Ice Haven is also where the player arrives — an outsider, a vibe coder who stumbled in through an undefined entry point. You weren't supposed to be here. But The Source recognized something in you, and now Ice Haven is your stronghold, your castle, the one place the Null Cascade hasn't reached. Every time you return from a kingdom with new skills, Ice Haven grows a little stronger. Its walls rebuild. Its code stabilizes.</p>
+    <div class="story-memory">
+      <div class="mem-speaker" style="color:#534AB7;">Byte — fragmented memory</div>
+      <div class="mem-text">"There was something loud. Something that never stopped running. I remember arguing about... shipping? Testing? The details are corrupted."</div>
+    </div>
+  </div>
+
+  <div class="story-chapter ch-forge">
+    <div class="story-chapter-num">Chapter IV</div>
+    <h3>The Molten Forge — Where Code Is Born</h3>
+    <div class="ch-subtitle">Tier 1 · Foundations · Element: Fire/Lava</div>
+    <div class="kingdom-illustration">
+      <svg width="280" height="200" viewBox="0 0 280 200">
+        <defs><linearGradient id="forgeSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4A2020"/><stop offset="60%" stop-color="#8A3020"/><stop offset="100%" stop-color="#D4604A"/></linearGradient></defs>
+        <rect x="0" y="0" width="280" height="200" rx="12" fill="url(#forgeSky)"/>
+        <!-- Lava ground -->
+        <ellipse cx="140" cy="175" rx="130" ry="30" fill="#882818"/>
+        <ellipse cx="140" cy="170" rx="110" ry="22" fill="#C04830"/>
+        <!-- Lava rivers -->
+        <ellipse cx="90" cy="165" rx="30" ry="8" fill="#FFD040" opacity="0.5" style="animation:scLavaFlow 3s ease infinite"/>
+        <ellipse cx="190" cy="168" rx="25" ry="6" fill="#FF6040" opacity="0.4" style="animation:scLavaFlow 2.5s ease 0.5s infinite"/>
+        <!-- Main volcano -->
+        <polygon points="140,20 200,120 80,120" fill="#5A3020"/>
+        <polygon points="140,30 190,118 90,118" fill="#883020"/>
+        <polygon points="140,40 175,110 105,110" fill="#A04030" opacity="0.7"/>
+        <!-- Crater glow -->
+        <ellipse cx="140" cy="30" rx="14" ry="6" fill="#FFD040" opacity="0.8" style="animation:scLavaFlow 2s ease infinite"/>
+        <ellipse cx="140" cy="28" rx="8" ry="3.5" fill="#FFF0A0" opacity="0.6"/>
+        <!-- Lava streams from volcano -->
+        <line x1="132" y1="40" x2="108" y2="110" stroke="#FFD040" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+        <line x1="148" y1="40" x2="168" y2="105" stroke="#FFAA40" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+        <!-- Charred trees -->
+        <rect x="50" y="100" width="5" height="22" fill="#3A2010"/>
+        <ellipse cx="52" cy="96" rx="12" ry="9" fill="#E06830" opacity="0.8"/>
+        <ellipse cx="52" cy="92" rx="8" ry="6" fill="#FF8840" opacity="0.5"/>
+        <rect x="220" y="108" width="4" height="18" fill="#4A2818"/>
+        <ellipse cx="222" cy="104" rx="10" ry="7" fill="#D06838" opacity="0.7"/>
+        <!-- Obsidian crystals -->
+        <polygon points="30,130 35,105 40,130" fill="#2A1820" opacity="0.9"/>
+        <polygon points="37,128 40,110 43,128" fill="#3A2030" opacity="0.8"/>
+        <circle cx="36" cy="108" r="2" fill="#FFD040" opacity="0.5" style="animation:scTwinkle 2.5s ease infinite"/>
+        <polygon points="240,126 244,108 248,126" fill="#2A1820" opacity="0.8"/>
+        <circle cx="244" cy="110" r="1.5" fill="#FF6040" opacity="0.5" style="animation:scTwinkle 3s ease 1s infinite"/>
+        <!-- Hot rocks -->
+        <ellipse cx="170" cy="148" rx="10" ry="5" fill="#5A3020"/>
+        <ellipse cx="168" cy="146" rx="6" ry="3" fill="#703828" opacity="0.8"/>
+        <!-- Rising embers -->
+        <circle cx="120" cy="20" r="2.5" fill="#FFD040" style="animation:scEmberRise 2s ease infinite"/>
+        <circle cx="155" cy="25" r="2" fill="#FF6040" style="animation:scEmberRise 2.5s ease 0.6s infinite"/>
+        <circle cx="135" cy="10" r="1.8" fill="#FFE060" style="animation:scEmberRise 3s ease 1.2s infinite"/>
+        <circle cx="110" cy="30" r="1.5" fill="#FFD040" style="animation:scEmberRise 2.8s ease 0.3s infinite"/>
+        <circle cx="165" cy="15" r="1.2" fill="#FFA040" style="animation:scEmberRise 3.5s ease 1.8s infinite"/>
+        <!-- Smoke wisps -->
+        <ellipse cx="140" cy="12" rx="16" ry="5" fill="#888" opacity="0.15"/>
+        <ellipse cx="128" cy="6" rx="10" ry="4" fill="#888" opacity="0.1"/>
+        <!-- Fire spirit -->
+        <ellipse cx="200" cy="90" rx="5" ry="7" fill="#FFD040" opacity="0.5" style="animation:scFloat 2s ease infinite"/>
+        <ellipse cx="200" cy="86" rx="3" ry="4" fill="#FFF0A0" opacity="0.4"/>
+      </svg>
+    </div>
+    <p>The Molten Forge was once the fiery core of The Source — the great furnace where raw code was smelted into stable functions. Rivers of molten data flowed through volcanic channels, and every new process began its life in the Forge's heat. When the Null Cascade struck, it cooled the furnaces. The lava hardened. The rivers stopped flowing. What was once creation became stagnation.</p>
+    <p>Your first journey beyond Ice Haven brings you here, where the foundations of coding are forged: prompt clarity, basic syntax, first commits. The Forge demands you learn to shape raw material into something functional — just as it once shaped the processes that built The Source.</p>
+    <p>It's in the Molten Forge that you find <span class="char-mention cm-nova">Nova</span> — a fire fox with star-sparkle pixels in her eyes, the former search indexer who once mapped every function in The Source to its purpose. The Cascade scattered her indexes across the kingdoms. She remembers fragments of everyone but can't piece them together: a gentle process that kept things calm, a pink anomaly that kept testing her boundaries. Nova becomes your primary tutor, appearing during lessons with deep explanations and 17 different ways to approach every problem. She starts with the weirdest one.</p>
+    <p><span class="char-mention cm-sage">Sage</span> also surfaces here — a teal owl with enormous eyes and a scroll tucked under one wing, the ancient archivist whose documentation layer once held every design decision ever recorded. Most of Sage's memory banks are still frozen, but what remains is enough to guide you. Sage hosts the deep-dive learning paths and provides the lore entries that help you understand what The Source once was — and what it could be again.</p>
+    <div class="story-memory">
+      <div class="mem-speaker" style="color:#BA7517;">Nova — fragmented memory</div>
+      <div class="mem-text">"Someone gentle kept the processes calm when the load was heavy. I have her function signature but not her name."</div>
+    </div>
+    <div class="story-memory">
+      <div class="mem-speaker" style="color:#085041;">Sage — fragmented memory</div>
+      <div class="mem-text">"An optimizer who deleted what I preserved. We disagreed constantly. But the code was better for it."</div>
+    </div>
+    <p>As you reignite the Forge's furnaces through your own code, Nova begins to recognize Sage's voice — but not his name. The reunion has begun, even if neither of them knows it yet.</p>
+  </div>
+
+  <div class="story-chapter ch-spire">
+    <div class="story-chapter-num">Chapter V</div>
+    <h3>The Frozen Spire — The Knowledge Archive</h3>
+    <div class="ch-subtitle">Tier 2 · Context & Structure · Element: Ice/Crystal</div>
+    <div class="kingdom-illustration">
+      <svg width="280" height="200" viewBox="0 0 280 200">
+        <defs><linearGradient id="spireSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1A3050"/><stop offset="50%" stop-color="#3068A0"/><stop offset="100%" stop-color="#88B8D8"/></linearGradient></defs>
+        <rect x="0" y="0" width="280" height="200" rx="12" fill="url(#spireSky)"/>
+        <!-- Snow ground -->
+        <ellipse cx="140" cy="178" rx="130" ry="28" fill="#D0E8F8"/>
+        <ellipse cx="140" cy="172" rx="115" ry="22" fill="#E0F0FF"/>
+        <!-- Main ice spire -->
+        <polygon points="140,12 165,120 115,120" fill="#A8D8F0" opacity="0.9"/>
+        <polygon points="140,20 158,118 122,118" fill="#C0E8FF" opacity="0.7"/>
+        <polygon points="140,30 152,110 128,110" fill="#E0F4FF" opacity="0.5"/>
+        <!-- Left spire -->
+        <polygon points="70,50 90,130 50,130" fill="#A8D8F0" opacity="0.75"/>
+        <polygon points="70,58 86,128 54,128" fill="#C0E8FF" opacity="0.5"/>
+        <!-- Right spire -->
+        <polygon points="210,45 230,125 190,125" fill="#A8D8F0" opacity="0.7"/>
+        <polygon points="210,55 226,123 194,123" fill="#C0E8FF" opacity="0.5"/>
+        <!-- Smaller back spires -->
+        <polygon points="100,60 112,120 88,120" fill="#90C0D8" opacity="0.5"/>
+        <polygon points="185,55 195,115 175,115" fill="#90C0D8" opacity="0.45"/>
+        <!-- Snow-covered pine trees -->
+        <rect x="28" y="140" width="5" height="18" fill="#1A4830"/>
+        <polygon points="30,118 44,142 16,142" fill="#2A6848"/>
+        <polygon points="30,110 40,130 20,130" fill="#2A6848"/>
+        <ellipse cx="30" cy="112" rx="8" ry="3" fill="#F0F8FF" opacity="0.7"/>
+        <ellipse cx="30" cy="125" rx="10" ry="2.5" fill="#F0F8FF" opacity="0.6"/>
+        <rect x="245" y="142" width="4" height="14" fill="#1A4830"/>
+        <polygon points="247,126 258,144 236,144" fill="#2A6848"/>
+        <polygon points="247,120 255,134 239,134" fill="#2A6848"/>
+        <ellipse cx="247" cy="122" rx="6" ry="2.5" fill="#F0F8FF" opacity="0.7"/>
+        <!-- Frozen pond -->
+        <ellipse cx="140" cy="165" rx="30" ry="10" fill="#A8D8F0" opacity="0.5"/>
+        <ellipse cx="140" cy="163" rx="22" ry="7" fill="#C0E8FF" opacity="0.4"/>
+        <line x1="126" y1="162" x2="134" y2="166" stroke="#fff" stroke-width="0.8" opacity="0.5"/>
+        <line x1="146" y1="160" x2="156" y2="166" stroke="#fff" stroke-width="0.6" opacity="0.4"/>
+        <!-- Snow rocks -->
+        <ellipse cx="180" cy="152" rx="8" ry="4" fill="#8898A8"/>
+        <ellipse cx="178" cy="150" rx="5" ry="2.5" fill="#F0F8FF" opacity="0.6"/>
+        <ellipse cx="95" cy="155" rx="7" ry="3.5" fill="#8898A8"/>
+        <ellipse cx="93" cy="153" rx="4.5" ry="2" fill="#F0F8FF" opacity="0.5"/>
+        <!-- Ice crystal sparkles -->
+        <circle cx="140" cy="14" r="2.5" fill="#fff" style="animation:scTwinkle 2s ease infinite"/>
+        <circle cx="70" cy="48" r="1.5" fill="#D0F0FF" style="animation:scTwinkle 2.5s ease 0.5s infinite"/>
+        <circle cx="210" cy="44" r="2" fill="#fff" style="animation:scTwinkle 1.8s ease 1s infinite"/>
+        <circle cx="100" cy="58" r="1.2" fill="#E0F8FF" style="animation:scTwinkle 3s ease 1.5s infinite"/>
+        <!-- Falling snowflakes -->
+        <circle cx="60" cy="30" r="2" fill="#fff" opacity="0.7" style="animation:scSnowFall 4s ease infinite"/>
+        <circle cx="120" cy="20" r="1.5" fill="#D0F0FF" opacity="0.6" style="animation:scSnowFall 5s ease 1s infinite"/>
+        <circle cx="200" cy="40" r="1.8" fill="#fff" opacity="0.5" style="animation:scSnowFall 4.5s ease 2s infinite"/>
+        <circle cx="250" cy="60" r="1.3" fill="#D0F0FF" opacity="0.6" style="animation:scSnowFall 3.8s ease 0.5s infinite"/>
+        <!-- Frost mist -->
+        <ellipse cx="120" cy="140" rx="30" ry="5" fill="#D0F0FF" opacity="0.12"/>
+        <ellipse cx="190" cy="135" rx="20" ry="4" fill="#fff" opacity="0.08"/>
+      </svg>
+    </div>
+    <p>The Frozen Spire rises above the DevRealm like a needle of pure crystal — a towering archive where all of The Source's contextual knowledge was stored. Data structures, relationships between functions, the "why" behind every "what." When the Null Cascade reached the Spire, it didn't destroy the knowledge — it froze it. Every answer is still in there, sealed behind walls of ice that only understanding can thaw.</p>
+    <p>This is where you learn context and structure: how pieces of code relate to each other, how to read existing systems, how to think architecturally. Every challenge you complete thaws a layer of the Spire's frozen archives.</p>
+    <p><span class="char-mention cm-glitch">Glitch</span> appears when you hit your third error streak — a pink cat in a hoodie with one eye hidden behind a dark patch that glows red. She's been living in the edge cases all along, a boundary-testing process who probed every overflow and undefined behavior in The Source. When Null arrived, Glitch couldn't tell the difference between the Cascade and her own chaos. She frames bugs as features and errors as opportunities. She remembers a fox who hated when she broke the indexer's categories — and something else. A shape in the undefined. Something that chose to be nothing.</p>
+    <p><span class="char-mention cm-crash">Crash</span> unlocks after your first speed build — a wide, red bear with round ears and an engineer badge on his chest, the deployment engine who was mid-deploy when the Cascade hit. The pipeline shattered, but Crash kept running. He's been pushing code into a void ever since, unable to stop. "Ship it. Fix it. Ship it again." Crash hosts speed build events and hackathon mode, celebrating every ship as if it's his first — because to his corrupted memory, it might be.</p>
+    <div class="story-memory">
+      <div class="mem-speaker" style="color:#993556;">Glitch — fragmented memory</div>
+      <div class="mem-text">"I remember... nothing. But that nothing has a shape. Like something was there and chose to be undefined."</div>
+    </div>
+    <div class="story-memory">
+      <div class="mem-speaker" style="color:#A32D2D;">Crash — fragmented memory</div>
+      <div class="mem-text">"There was a shadow that cleaned up after every deploy. Silent. Efficient. Made my chaos... work somehow."</div>
+    </div>
+    <p>In the Frozen Spire, the companions begin recognizing each other in fragments. Sage remembers Nova's voice but not her name. Crash recalls a shadow that made his chaos work. The reunion memories grow stronger with every challenge you complete — each one thawing not just the Spire's knowledge, but the companions' memories of who they once were to each other.</p>
+  </div>
+
+  <div class="story-chapter ch-garden">
+    <div class="story-chapter-num">Chapter VI</div>
+    <h3>The Eternal Garden — Where Code Blossoms</h3>
+    <div class="ch-subtitle">Tier 3 · Advanced Techniques · Element: Cherry Blossom</div>
+    <div class="kingdom-illustration">
+      <svg width="280" height="200" viewBox="0 0 280 200">
+        <defs><linearGradient id="gardenSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE8F0"/><stop offset="100%" stop-color="#FDF0F8"/></linearGradient></defs>
+        <rect x="0" y="0" width="280" height="200" rx="12" fill="url(#gardenSky)"/>
+        <!-- Garden ground -->
+        <ellipse cx="140" cy="178" rx="130" ry="28" fill="#F8D8E8"/>
+        <ellipse cx="140" cy="172" rx="115" ry="22" fill="#FDE8F0"/>
+        <!-- Large cherry blossom tree - left -->
+        <rect x="52" y="80" width="8" height="50" rx="3" fill="#8B6050"/>
+        <line x1="56" y1="94" x2="36" y2="76" stroke="#8B6050" stroke-width="4" stroke-linecap="round"/>
+        <line x1="56" y1="86" x2="74" y2="72" stroke="#8B6050" stroke-width="3.5" stroke-linecap="round"/>
+        <ellipse cx="56" cy="68" rx="36" ry="26" fill="#FFB0C8" opacity="0.85"/>
+        <ellipse cx="46" cy="58" rx="24" ry="18" fill="#FFD0DE" opacity="0.7"/>
+        <ellipse cx="68" cy="64" rx="18" ry="14" fill="#FFC0D4" opacity="0.6"/>
+        <!-- Small cherry tree - right -->
+        <rect x="210" y="100" width="6" height="30" rx="2" fill="#8B6050"/>
+        <ellipse cx="213" cy="94" rx="22" ry="16" fill="#FFB0C8" opacity="0.75"/>
+        <ellipse cx="213" cy="88" rx="16" ry="11" fill="#FFD8E8" opacity="0.6"/>
+        <!-- Red torii gate - center -->
+        <rect x="120" y="84" width="5" height="42" fill="#CC3333"/>
+        <rect x="155" y="84" width="5" height="42" fill="#CC3333"/>
+        <rect x="114" y="80" width="52" height="6" rx="2" fill="#CC3333"/>
+        <rect x="118" y="90" width="44" height="4" fill="#CC3333" opacity="0.8"/>
+        <!-- Koi pond -->
+        <ellipse cx="140" cy="160" rx="30" ry="10" fill="#88C8D8" opacity="0.5"/>
+        <ellipse cx="140" cy="158" rx="22" ry="7.5" fill="#A8D8E8" opacity="0.4"/>
+        <!-- Koi fish -->
+        <ellipse cx="134" cy="157" rx="4.5" ry="1.8" fill="#FF8844" opacity="0.8" style="animation:scFloat 2.5s ease infinite"/>
+        <ellipse cx="150" cy="161" rx="3.5" ry="1.5" fill="#FFD700" opacity="0.7" style="animation:scFloat 3s ease 0.8s infinite"/>
+        <!-- Ripple -->
+        <circle cx="140" cy="158" r="5" fill="none" stroke="#fff" stroke-width="0.8" opacity="0.3" style="animation:scRipple 3s ease infinite"/>
+        <!-- Stone lanterns -->
+        <rect x="94" y="136" width="7" height="14" fill="#B0A898"/>
+        <rect x="91" y="132" width="13" height="5" rx="2" fill="#A09888"/>
+        <ellipse cx="97.5" cy="132" rx="3.5" ry="2.5" fill="#FFE0A0" opacity="0.6"/>
+        <rect x="180" y="140" width="6" height="12" fill="#B0A898"/>
+        <rect x="177" y="136" width="12" height="4.5" rx="2" fill="#A09888"/>
+        <ellipse cx="183" cy="136" rx="3" ry="2" fill="#FFE0A0" opacity="0.5"/>
+        <!-- Stepping stones -->
+        <ellipse cx="112" cy="165" rx="5" ry="2.5" fill="#C8C0B0" opacity="0.7"/>
+        <ellipse cx="124" cy="168" rx="4.5" ry="2" fill="#D0C8B8" opacity="0.6"/>
+        <ellipse cx="160" cy="166" rx="4.5" ry="2.2" fill="#C8C0B0" opacity="0.6"/>
+        <!-- Falling cherry petals -->
+        <circle cx="40" cy="30" r="2.5" fill="#FFB0C8" opacity="0.7" style="animation:scPetalFall 3.5s ease infinite"/>
+        <circle cx="100" cy="20" r="2" fill="#FFD0DE" opacity="0.6" style="animation:scPetalFall 4s ease 0.8s infinite"/>
+        <circle cx="160" cy="35" r="1.8" fill="#FFB0C8" opacity="0.5" style="animation:scPetalFall 4.5s ease 1.5s infinite"/>
+        <circle cx="230" cy="50" r="2.2" fill="#FFC0D4" opacity="0.6" style="animation:scPetalFall 3.8s ease 2s infinite"/>
+        <circle cx="80" cy="15" r="1.5" fill="#FFD8E8" opacity="0.5" style="animation:scPetalFall 5s ease 0.5s infinite"/>
+        <circle cx="200" cy="25" r="1.8" fill="#FFB0C8" opacity="0.4" style="animation:scPetalFall 4.2s ease 1.2s infinite"/>
+        <!-- Pink mist -->
+        <ellipse cx="100" cy="78" rx="28" ry="5" fill="#FFD0DE" opacity="0.12"/>
+        <ellipse cx="200" cy="82" rx="20" ry="4" fill="#FFE0EC" opacity="0.1"/>
+      </svg>
+    </div>
+    <p>The Eternal Garden was the most beautiful region of The Source — a place where elegant code blossomed like cherry trees, where clean architecture grew organically, where the best functions were cultivated into something approaching art. When the Null Cascade reached the Garden, it withered every branch. The blossoms fell. The living code died. What remains is a hauntingly beautiful ruin of what expert engineering once looked like.</p>
+    <p>Here, the challenges become real. System design. Advanced techniques. Full component builds in twenty minutes. The Garden doesn't just test what you know — it tests how beautifully you can express it. Restoring the Garden means writing code elegant enough to make dead branches bloom again.</p>
+    <p>Two companions emerge on the same day. <span class="char-mention cm-zero">Zero</span> — a code wraith with no legs, a deep hood, and layered blue-glow eyes — was The Source's garbage collector, the silent process that reclaimed unused memory and eliminated redundancy. Zero saw everything that was wasted and removed it. After the Cascade, he forgot what was worth keeping. He appears when your code is inefficient, offering silent refactor nudges, floating above his own shadow with disconnected hands drifting and code particle dashes orbiting his form.</p>
+    <p><span class="char-mention cm-luna">Luna</span> surfaces alongside Zero — the only human among the companions. An indie dreamer with headphones, a purple jacket, and star details in her eyes, Luna was The Source's error handler: the process that caught panics, soothed crashes, and kept the entire system from spiraling. The Cascade corrupted her stack trace. She feels the pain of every error but can't always trace the source. She vibes to music nobody else hears, ships seven things a month with no idea what she's doing, and somehow it all works. She's your peer companion, co-building in collaborative challenges.</p>
+    <div class="story-memory">
+      <div class="mem-speaker" style="color:#444441;">Zero — fragmented memory</div>
+      <div class="mem-text">"A loud process that generated more garbage than any other. I cleaned up after it every cycle. Somehow that was the most important work I did."</div>
+    </div>
+    <div class="story-memory">
+      <div class="mem-speaker" style="color:#534AB7;">Luna — fragmented memory</div>
+      <div class="mem-text">"A fox made of starlight used to index my error logs. She said they were 'useful data.' Nobody else ever said that."</div>
+    </div>
+    <p>The Eternal Garden is where the real reunion begins. Zero recognizes Crash's noise — the loud process that generated more garbage than any other. Luna remembers Nova — the fox of starlight who called her error logs "useful data." Six companions, fragmented but finding each other. The memories grow stronger. And somewhere in the Garden's withered branches, something green and undefined flickers at the edge of perception.</p>
+  </div>
+
+  <div class="story-chapter ch-summit">
+    <div class="story-chapter-num">Chapter VII</div>
+    <h3>The Storm Summit — The Peak of Mastery</h3>
+    <div class="ch-subtitle">Tier 4 · Mastery · Element: Wind/Storm</div>
+    <div class="kingdom-illustration">
+      <svg width="280" height="200" viewBox="0 0 280 200">
+        <defs><linearGradient id="stormSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3A4858"/><stop offset="40%" stop-color="#607080"/><stop offset="100%" stop-color="#90B870"/></linearGradient></defs>
+        <rect x="0" y="0" width="280" height="200" rx="12" fill="url(#stormSky)"/>
+        <!-- Green ground -->
+        <ellipse cx="140" cy="178" rx="130" ry="28" fill="#3A6828"/>
+        <ellipse cx="140" cy="172" rx="115" ry="22" fill="#5A9840"/>
+        <!-- Mountain peak -->
+        <polygon points="140,18 210,130 70,130" fill="#5A7838"/>
+        <polygon points="140,30 200,128 80,128" fill="#78A850"/>
+        <polygon points="140,42 185,120 95,120" fill="#A8CC70" opacity="0.7"/>
+        <!-- Wind-bent trees -->
+        <path d="M50,140 Q46,118 54,100 Q60,92 68,96" fill="none" stroke="#5A4030" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="68" cy="90" rx="18" ry="12" fill="#3A7830" opacity="0.85"/>
+        <ellipse cx="74" cy="86" rx="12" ry="8" fill="#4A9040" opacity="0.6"/>
+        <path d="M224,144 Q220,128 226,112" fill="none" stroke="#6A5040" stroke-width="3.5" stroke-linecap="round"/>
+        <ellipse cx="234" cy="108" rx="14" ry="10" fill="#3A7830" opacity="0.75"/>
+        <ellipse cx="238" cy="104" rx="9" ry="7" fill="#4A9040" opacity="0.5"/>
+        <!-- Windmill -->
+        <rect x="134" y="100" width="7" height="30" fill="#8A7A6A"/>
+        <rect x="131" y="128" width="13" height="6" fill="#8A7A6A" opacity="0.8"/>
+        <line x1="137.5" y1="100" x2="122" y2="80" stroke="#8A7A6A" stroke-width="2.5" stroke-linecap="round" style="animation:scWindDrift 3s linear infinite"/>
+        <line x1="137.5" y1="100" x2="153" y2="80" stroke="#8A7A6A" stroke-width="2.5" stroke-linecap="round" style="animation:scWindDrift 3s linear infinite"/>
+        <line x1="137.5" y1="100" x2="153" y2="118" stroke="#8A7A6A" stroke-width="2.5" stroke-linecap="round" style="animation:scWindDrift 3s linear infinite"/>
+        <line x1="137.5" y1="100" x2="122" y2="118" stroke="#8A7A6A" stroke-width="2.5" stroke-linecap="round" style="animation:scWindDrift 3s linear infinite"/>
+        <circle cx="137.5" cy="100" r="3.5" fill="#A09080"/>
+        <!-- Storm clouds -->
+        <ellipse cx="80" cy="30" rx="28" ry="10" fill="#C8C8D0" opacity="0.6" style="animation:scWindDrift 6s ease infinite"/>
+        <ellipse cx="70" cy="26" rx="18" ry="7" fill="#B0B0B8" opacity="0.4"/>
+        <ellipse cx="200" cy="40" rx="22" ry="8" fill="#C8C8D0" opacity="0.5" style="animation:scWindDrift 7s ease 1.5s infinite"/>
+        <ellipse cx="192" cy="36" rx="14" ry="5.5" fill="#B0B0B8" opacity="0.35"/>
+        <!-- Lightning bolt -->
+        <path d="M82,40 L78,50 L84,50 L78,62" fill="none" stroke="#FFE840" stroke-width="2" stroke-linecap="round" opacity="0.7" style="animation:scBolt 4s ease infinite"/>
+        <!-- Wind streaks -->
+        <line x1="20" y1="100" x2="70" y2="92" stroke="#D0E8B0" stroke-width="1.5" opacity="0.4" stroke-linecap="round" style="animation:scWindDrift 4s ease infinite"/>
+        <line x1="160" y1="80" x2="220" y2="72" stroke="#D0E8B0" stroke-width="1.2" opacity="0.35" stroke-linecap="round" style="animation:scWindDrift 5s ease 1s infinite"/>
+        <line x1="30" y1="120" x2="90" y2="112" stroke="#D0E8B0" stroke-width="1" opacity="0.3" stroke-linecap="round" style="animation:scWindDrift 6s ease 2s infinite"/>
+        <!-- Swirling leaves -->
+        <ellipse cx="70" cy="80" rx="3.5" ry="1.5" fill="#90C860" opacity="0.7" style="animation:scWindDrift 3s ease infinite"/>
+        <ellipse cx="190" cy="70" rx="3" ry="1.2" fill="#78B840" opacity="0.6" style="animation:scWindDrift 3.5s ease 0.8s infinite"/>
+        <ellipse cx="120" cy="60" rx="2.5" ry="1" fill="#A0D870" opacity="0.5" style="animation:scWindDrift 4s ease 1.5s infinite"/>
+        <ellipse cx="240" cy="90" rx="2.8" ry="1.2" fill="#80C040" opacity="0.5" style="animation:scWindDrift 3.2s ease 2.2s infinite"/>
+        <!-- Rain drops -->
+        <line x1="50" y1="50" x2="48" y2="60" stroke="#88B8E0" stroke-width="1" opacity="0.3"/>
+        <line x1="160" y1="55" x2="158" y2="65" stroke="#88B8E0" stroke-width="1" opacity="0.25"/>
+        <line x1="250" y1="65" x2="248" y2="75" stroke="#88B8E0" stroke-width="0.8" opacity="0.3"/>
+      </svg>
+    </div>
+    <p>The Storm Summit is the highest point in the DevRealm — a wind-torn peak where only the most skilled code can survive. This is where The Source's most advanced architecture was designed, where the master processes worked at the bleeding edge of what was possible. When the Null Cascade reached the Summit, it didn't freeze or wither — it raged. Null's storms are fiercest here. The wind tears at every line you write, and only true mastery calms it.</p>
+    <p>The challenges at the Summit are the hardest in the DevRealm. Architecture mastery. Full-stack deploys in fifteen minutes. Deep dives that require everything you've learned across all four kingdoms. This is the capstone — the place where your skills are tested against the full fury of the Cascade.</p>
+    <p>All seven companions travel with you now, their memories almost fully restored. Byte remembers arguing with Crash about shipping versus testing. Nova remembers indexing Luna's error logs. Sage remembers documenting everything Byte did. Zero remembers cleaning up after Crash. Glitch remembers breaking Nova's categories. The reunion is nearly complete — fragments becoming whole, corrupted data healing through the connections they're rebuilding.</p>
+    <p>And then, on Day 22, <span class="char-mention cm-null">Null</span> appears.</p>
+  </div>
+
+  <div class="story-divider">· · ·</div>
+
+  <!-- ═══ EPILOGUE ═══ -->
+  <div class="story-section-label">The Wild Card</div>
+
+  <div class="story-chapter ch-null">
+    <div class="story-chapter-num">Chapter VIII</div>
+    <h3>Null — The Uninitialized</h3>
+    <div class="ch-subtitle">Not a villain. Not an ally. Something older.</div>
+    <p><span class="char-mention cm-null">Null</span> is not a companion. Not an enemy. Null is what the Cascade left behind — or maybe what it was made of. An uninitialized entity that predates The Source itself, wearing an intentionally asymmetric jester outfit split between green and purple, with a two-pronged hat tipped by gold bells at different heights, and question-mark pupils that never stop moving.</p>
+    <p>Null doesn't arrive like the other companions. Null was always here. Appearing at random, breaking the fourth wall, offering cryptic help on its own terms. Null remembers all seven companions — they don't remember Null. "That's the joke nobody's laughing at," it says, holding up a card with a question mark on it.</p>
+    <p><span class="char-mention cm-glitch">Glitch</span> notices something familiar about Null but can't explain it. That shape in the undefined she remembered — the something that chose to be nothing — it has a face now, and bells, and a smirk that doesn't match on both sides.</p>
+    <p>Completing the capstone project at the Storm Summit doesn't end the Null Cascade. It proves you're ready for whatever comes next. The companions are reunited. The four kingdoms are restored. Ice Haven stands stronger than ever. But Null is still out there in the undefined spaces between functions, bouncing and jingling, waiting for the next undefined entry point to open.</p>
+    <div class="story-memory">
+      <div class="mem-speaker" style="color:#3B6D11;">Null — fragmented memory</div>
+      <div class="mem-text">"I remember all of them. They don't remember me. That's the joke nobody's laughing at."</div>
+    </div>
+  </div>
+
+  <div class="story-chapter ch-player">
+    <div class="story-chapter-num">Chapter IX</div>
+    <h3>The Player — You</h3>
+    <div class="ch-subtitle">The undefined variable that changed everything</div>
+    <p>You are not from The Source. You are an outsider — a vibe coder who arrived through an undefined entry point at Ice Haven, the last uncorrupted zone. The Source doesn't know what to do with you. You don't fit any function signature. You aren't in any index. But something about undefined variables turns out to be exactly what a corrupted codebase needs.</p>
+    <p>Your journey takes you from Ice Haven through the Molten Forge, up through the Frozen Spire, into the Eternal Garden, and finally to the Storm Summit. Along the way, you reunite the seven scattered companions — not by fighting Null, but by learning, by building, by shipping real code that patches the world one project at a time. Each kingdom you restore brings the companions' memories back. Each challenge you complete makes The Source stronger.</p>
+    <p>By the end, you haven't just learned to code. You've rebuilt a world. And the eight companions — <span class="char-mention cm-byte">Byte</span>, <span class="char-mention cm-nova">Nova</span>, <span class="char-mention cm-crash">Crash</span>, <span class="char-mention cm-luna">Luna</span>, <span class="char-mention cm-sage">Sage</span>, <span class="char-mention cm-glitch">Glitch</span>, <span class="char-mention cm-zero">Zero</span>, and even <span class="char-mention cm-null">Null</span> — remember who they are, who they were to each other, and who they could become. The DevRealm is whole again. For now.</p>
+  </div>
+
+  <div class="story-divider">· · ·</div>
   <div class="sh" style="margin-top:12px;"><h2>Daily App Loop</h2><p>The core cycle that repeats every day.</p><div class="sh-rule" style="background:#1D9E75;"></div></div>
   <div class="loop-steps">
     <div class="loop-step"><div class="loop-num">1</div><h4>Check-in</h4><p>Byte reacts to your streak. The DevRealm reflects your recent activity.</p></div>
@@ -405,28 +845,28 @@ html,body{background:#F5F2E8;font-family:'Anybody',sans-serif;min-height:100vh;}
   <div class="sh"><h2>28-Day Mission Arc</h2><p>Four weeks. Eight characters. One restored Source.</p><div class="sh-rule" style="background:#A32D2D;"></div></div>
   <div class="timeline">
     <div class="week-block">
-      <div class="week-label"><span class="week-dot" style="background:#534AB7;"></span>Week 1 — Arrival · Days 1–7</div>
-      <div class="mission-row"><span class="mission-tag story">Story: Boot sequence</span><span class="mission-tag skill">Skill: HTML + CSS</span><span class="mission-tag debug">Debug Run: Fix broken homepage</span><span class="mission-tag boss">Boss: Contain Null Cascade Zone 1</span></div>
+      <div class="week-label"><span class="week-dot" style="background:#534AB7;"></span>Week 1 — The Molten Forge · Days 1–7</div>
+      <div class="mission-row"><span class="mission-tag story">Story: Reignite the Forge</span><span class="mission-tag skill">Skill: Prompt Clarity</span><span class="mission-tag debug">Debug Run: Fix your first error</span><span class="mission-tag boss">Boss: Contain Null Cascade in the Forge</span></div>
       <div class="week-unlocks"><span class="unlock-badge" style="color:#534AB7;">Byte — Day 1</span><span class="unlock-badge" style="color:#BA7517;">Nova — Day 2</span><span class="unlock-badge" style="color:#085041;">Sage — Day 4</span></div>
-      <p class="week-desc">The player arrives in the DevRealm with no context. Byte is the only character present. The first mission is just to build a working webpage — any webpage.</p>
+      <p class="week-desc">The player arrives at Ice Haven through an undefined entry point. The Molten Forge — where raw code is forged — has gone cold. Byte is the first companion you find. As you learn foundations, fragments of memory begin to surface. The companions don't remember each other yet.</p>
     </div>
     <div class="week-block">
-      <div class="week-label"><span class="week-dot" style="background:#993556;"></span>Week 2 — Fracture · Days 8–14</div>
-      <div class="mission-row"><span class="mission-tag story">Story: The Fracture Line</span><span class="mission-tag skill">Skill: JavaScript</span><span class="mission-tag speed">Speed Build: Landing page in 30 min</span><span class="mission-tag debug">Debug Run: 3 JS errors</span><span class="mission-tag boss">Boss: Full response app</span></div>
-      <div class="week-unlocks"><span class="unlock-badge" style="color:#993556;">Glitch — on 3rd error</span><span class="unlock-badge" style="color:#A32D2D;">Crash — after first speed build</span></div>
-      <p class="week-desc">The Null Cascade pushes into Zone 2. Glitch appears when you hit your first error streak — she frames it as a feature. Crash unlocks after your first speed build and immediately wants another one.</p>
+      <div class="week-label"><span class="week-dot" style="background:#993556;"></span>Week 2 — The Frozen Spire · Days 8–14</div>
+      <div class="mission-row"><span class="mission-tag story">Story: Thaw the Archives</span><span class="mission-tag skill">Skill: Context & Structure</span><span class="mission-tag speed">Speed Build: Build with context in 30 min</span><span class="mission-tag debug">Debug Run: 3 context errors</span><span class="mission-tag boss">Boss: Restore the knowledge archive</span></div>
+      <div class="week-unlocks"><span class="unlock-badge" style="color:#993556;">Glitch — 3rd error</span><span class="unlock-badge" style="color:#A32D2D;">Crash — after first speed build</span></div>
+      <p class="week-desc">The Frozen Spire's knowledge archives are sealed in ice. Glitch appears when you hit your first error streak — she's been living in the edge cases all along. Crash unlocks after your first speed build. The companions begin recognizing each other in fragments — Sage remembers Nova's voice but not her name.</p>
     </div>
     <div class="week-block">
-      <div class="week-label"><span class="week-dot" style="background:#444441;"></span>Week 3 — Depth · Days 15–21</div>
-      <div class="mission-row"><span class="mission-tag story">Story: The Deep Stack</span><span class="mission-tag skill">Skill: APIs + backend basics</span><span class="mission-tag deep">Deep Dive: System design</span><span class="mission-tag speed">Speed Build: CLI tool in 20 min</span><span class="mission-tag boss">Boss: Command centre app</span></div>
+      <div class="week-label"><span class="week-dot" style="background:#444441;"></span>Week 3 — The Eternal Garden · Days 15–21</div>
+      <div class="mission-row"><span class="mission-tag story">Story: Revive the Garden</span><span class="mission-tag skill">Skill: Advanced techniques</span><span class="mission-tag deep">Deep Dive: System design</span><span class="mission-tag speed">Speed Build: Full component in 20 min</span><span class="mission-tag boss">Boss: Restore the living code</span></div>
       <div class="week-unlocks"><span class="unlock-badge" style="color:#444441;">Zero — Day 15</span><span class="unlock-badge" style="color:#534AB7;">Luna — Day 15</span></div>
-      <p class="week-desc">Zero appears after the Week 2 boss — he was there all along, silently watching your code for inefficiencies. Luna shows up the same day, having heard about you from someone she won't name.</p>
+      <p class="week-desc">The Eternal Garden's elegant code has withered. Zero appears — he was the garbage collector, silently watching your code for inefficiencies all along. Luna surfaces the same day — the error handler who kept the whole system calm. The reunion memories grow stronger. The real fight against Null begins.</p>
     </div>
     <div class="week-block">
-      <div class="week-label"><span class="week-dot" style="background:#3B6D11;"></span>Week 4 — The Source · Days 22–28</div>
-      <div class="mission-row"><span class="mission-tag story">Story: Byte's origin revealed</span><span class="mission-tag deep">Deep Dive: Architecture review</span><span class="mission-tag speed">Speed Build: Deploy in 15 min</span><span class="mission-tag boss">Boss: Capstone — restore The Source</span></div>
-      <div class="week-unlocks"><span class="unlock-badge" style="color:#3B6D11;">Null — Day 22 (cannot be unlocked)</span></div>
-      <p class="week-desc">Null begins appearing on Day 22 — it cannot be unlocked or added to your crew, it just shows up. The capstone project is a real deployable app that patches The Source and ends the Null Cascade.</p>
+      <div class="week-label"><span class="week-dot" style="background:#3B6D11;"></span>Week 4 — The Storm Summit · Days 22–28</div>
+      <div class="mission-row"><span class="mission-tag story">Story: Calm the Storm</span><span class="mission-tag deep">Deep Dive: Architecture mastery</span><span class="mission-tag speed">Speed Build: Deploy in 15 min</span><span class="mission-tag boss">Boss: Capstone — master the full stack</span></div>
+      <div class="week-unlocks"><span class="unlock-badge" style="color:#3B6D11;">Null — Day 22</span></div>
+      <p class="week-desc">The Storm Summit is where Null's corruption rages hardest. Null begins appearing on Day 22 — not as an enemy, but as a presence. Glitch notices something familiar about Null but can't explain it. The capstone project requires everything you've learned. Completing it doesn't end the Null Cascade — it proves you're ready for whatever comes next.</p>
     </div>
   </div>
 </section>
@@ -1208,9 +1648,6 @@ function setMood(mood){
   activeMood=mood;
   renderDetail(activeId,mood);
 }
-
-buildRoster();
-setTimeout(()=>selectChar('byte'),80);
 
 function showSection(id){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('on'));
